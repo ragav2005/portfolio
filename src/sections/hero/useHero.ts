@@ -33,14 +33,14 @@ export const useHero = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const steps: [number, () => void][] = [
-      [900, () => { setActive(0); setStrokes([]); setScanRun((n) => n + 1); }],
-      [900, () => setActive(1)],
+      [800, () => { setActive(0); setStrokes([]); setScanRun((n) => n + 1); }],
+      [850, () => setActive(1)],
       [600, () => { setActive(2); setSentRun((n) => n + 1); }],
-      [900, () => setActive(4)],
-      [600, () => setActive(3)],
-      [380, () => {}],
+      [800, () => setActive(4)],
+      [550, () => setActive(3)],
+      [320, () => {}],
     ];
-    for (let n = 3; n <= FACE_POINTS; n += 3) steps.push([45, () => setStrokes(face(n))]);
+    for (let n = 3; n <= FACE_POINTS; n += 3) steps.push([40, () => setStrokes(face(n))]);
 
     const next = () => {
       const step = steps.shift();

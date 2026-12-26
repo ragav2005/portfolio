@@ -1,72 +1,100 @@
-import busTracking from "../assets/project-bus-tracking.svg";
-import driveOnWhatsapp from "../assets/project-drive-on-whatsapp.svg";
-import ecourts from "../assets/project-ecourts.svg";
-import skillScan from "../assets/project-skillscan.svg";
-import { TextLinks } from "../components/TextLinks";
+import { SectionEyebrow } from "../components/Meta";
 
 const projects: {
   title: string;
-  art: string;
-  color: string;
+  swatch: string;
+  category: string;
   text: string;
   links: [string, string][];
 }[] = [
   {
     title: "SkillScan",
-    art: skillScan,
-    color: "on-dark bg-cobalt text-white [&_a]:text-white",
+    swatch: "bg-cobalt",
+    category: "Web App",
     text: "Drop in your résumé and the job you want. It scores the match on five things, from ATS fit to tone, and gives tips for each one.",
     links: [
-      ["Open SkillScan", "https://skill-scan-resume.vercel.app/"],
+      ["Live", "https://skill-scan-resume.vercel.app/"],
       ["Code", "https://github.com/ragav2005/resume-analyzer-ai"],
     ],
   },
   {
     title: "Bus tracking",
-    art: busTracking,
-    color: "bg-mint text-black [&_a]:text-black",
-    text: "Built for a college bus fleet. Each bus reports its position, and the API works out its next stop, average speed and arrival time. Django REST, made for a Flutter app.",
+    swatch: "bg-mint border border-black",
+    category: "Backend API",
+    text: "Built for a college bus fleet. Each bus reports its position, and the API works out its next stop, average speed, and arrival time. Django REST, made for a Flutter app.",
     links: [["Code", "https://github.com/ragav2005/drf-api"]],
   },
   {
-    title: "Drive on WhatsApp",
-    art: driveOnWhatsapp,
-    color: "on-dark bg-black text-white [&_a]:text-white",
-    text: "Send “LIST /Invoices” on WhatsApp and get your Google Drive files back. It can move, rename, upload and summarise them too. Built in n8n.",
-    links: [["Workflow", "https://github.com/ragav2005/Google-Drive-Assistant"]],
-  },
-  {
     title: "eCourts Case Insight",
-    art: ecourts,
-    color: "bg-pink text-black [&_a]:text-black",
+    swatch: "bg-pink border border-black",
+    category: "Full-Stack",
     text: "Looks up public Indian court cases and turns the messy pages into one clean record, with a dashboard on top. FastAPI and React.",
     links: [["Code", "https://github.com/ragav2005/ECourt-Scraper"]],
+  },
+  {
+    title: "Drive on WhatsApp",
+    swatch: "bg-black",
+    category: "Automation",
+    text: "Send “LIST /Invoices” on WhatsApp and get your Google Drive files back. It can move, rename, upload, and summarise them too. Built in n8n.",
+    links: [["Workflow", "https://github.com/ragav2005/Google-Drive-Assistant"]],
   },
 ];
 
 export const MoreProjects = () => (
   <section id="more">
-    <div className="page pb-[clamp(60px,8.4vw,120px)] phone:pb-10">
-      <h2 className="section-title">More things I’ve made</h2>
-      <div className="mt-[clamp(36px,4.4vw,64px)] phone:mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))]">
+    <div className="page pb-[clamp(56px,7vw,96px)] phone:pb-10">
+      <SectionEyebrow
+        index="05"
+        label="Archives"
+        meta="Earlier work"
+      />
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 phone:flex-nowrap">
+        <h2 className="section-title desktop:text-[60px] phone:text-[32px]">More things I’ve made</h2>
+        <a
+          href="https://github.com/ragav2005?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tap flex-none text-[17px] whitespace-nowrap phone:text-[13px]"
+        >
+          <span className="phone:hidden">Browse all repos on GitHub →</span>
+          <span className="hidden phone:inline">All repos →</span>
+        </a>
+      </div>
+
+      <div className="border-t-2 border-black">
         {projects.map((p) => (
-          <article key={p.title} className={`flex min-w-0 flex-col ${p.color}`}>
-            <img src={p.art} alt="" className="h-auto w-full phone:hidden" />
-            <div className="flex flex-1 flex-col px-[clamp(20px,2.6vw,36px)] pt-1 pb-[clamp(20px,2.6vw,32px)] phone:pt-4 phone:pb-1.5">
-              <h3 className="narrow mb-3 text-[clamp(38px,4vw,56px)] leading-[0.95] phone:mb-1.5 phone:text-[28px]">{p.title}</h3>
-              <p className="mb-2.5 max-w-[540px] phone:mb-0">{p.text}</p>
-              <TextLinks links={p.links} className="mt-auto" />
+          <article
+            key={p.title}
+            className="grid grid-cols-1 items-center gap-x-6 gap-y-2.5 border-b-2 border-black py-5 transition-colors hover:bg-track/45 desktop:grid-cols-[minmax(0,260px)_minmax(0,1fr)_auto] phone:py-4"
+          >
+            <div className="flex items-start gap-3">
+              <span aria-hidden="true" className={`mt-1.5 h-4 w-4 flex-none ${p.swatch}`} />
+              <div>
+                <h3 className="text-[22px] leading-[1.15] font-bold phone:text-[19px]">{p.title}</h3>
+                <span className="text-[13px] font-semibold tracking-[0.04em] text-note uppercase">
+                  {p.category}
+                </span>
+              </div>
+            </div>
+
+            <p className="max-w-[600px] text-[17px] leading-[1.45] phone:text-[15px]">{p.text}</p>
+
+            <div className="flex flex-wrap gap-x-5 desktop:justify-end">
+              {p.links.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap text-[16px]"
+                >
+                  {label} ↗
+                </a>
+              ))}
             </div>
           </article>
         ))}
       </div>
-      <p className="mt-7 phone:mt-4">
-        Everything else is{" "}
-        <a href="https://github.com/ragav2005?tab=repositories" className="font-semibold">
-          on GitHub
-        </a>
-        .
-      </p>
     </div>
   </section>
 );

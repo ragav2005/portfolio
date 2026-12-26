@@ -105,7 +105,7 @@ export const LetterPanel = ({ hero }: { hero: HeroState }) => {
   ];
 
   return (
-    <div aria-live="polite" className="min-h-[210px] flex-[1_1_320px] border-t-[6px] border-black pt-[18px] phone:min-h-[176px] phone:border-t-4 phone:pt-3">
+    <div aria-live="polite" className="min-h-[210px] flex-[1_1_320px] border-t-[6px] border-black pt-[18px] phone:min-h-[148px] phone:border-t-4 phone:pt-2.5">
       {panels[hero.active]}
     </div>
   );

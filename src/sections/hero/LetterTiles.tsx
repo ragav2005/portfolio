@@ -66,7 +66,7 @@ export const LetterTiles = ({ hero }: { hero: HeroState }) => {
   return (
     <h1
       aria-label="Ragav Vignes"
-      className="flex h-[clamp(300px,38vw,560px)] overflow-hidden phone:h-[clamp(190px,58vw,260px)]"
+      className="relative z-0 flex h-[clamp(240px,28vw,400px)] overflow-hidden border-y-2 border-black phone:h-[clamp(170px,46vw,220px)]"
     >
       <div className="contents">
         <Tile
@@ -191,7 +191,7 @@ export const LetterTiles = ({ hero }: { hero: HeroState }) => {
           {hero.active === 3 && !hero.touched && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[7%] left-1/2 -translate-x-1/2 -rotate-3 bg-black px-3.5 py-2 text-[clamp(16px,1.7vw,24px)] leading-[1.2] font-bold whitespace-nowrap text-white"
+              className="pointer-events-none absolute bottom-[7%] left-1/2 z-[1] -translate-x-1/2 -rotate-3 bg-black px-3 py-1.5 text-[clamp(12px,1.5vw,22px)] leading-[1.15] font-bold whitespace-nowrap text-white phone:bottom-[6%] phone:px-2 phone:py-1 phone:text-[11px]"
             >
               Draw on me
             </span>

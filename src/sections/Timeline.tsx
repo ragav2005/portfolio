@@ -22,7 +22,7 @@ const years = [
   {
     year: "2025",
     title: "National Informatics Centre",
-    text: "Intern on the AI team for eProcurement.",
+    text: "Intern on the eProcurement team.",
     block: "h-[210px] bg-mint",
     ink: "fill-black",
     width: "tablet:w-[68%]",
@@ -46,8 +46,8 @@ const years = [
 ];
 
 export const Timeline = () => (
-  <section id="so-far" className="page pb-[clamp(60px,8.4vw,120px)] phone:pb-10">
-    <h2 className="section-title">So far</h2>
+  <section id="so-far" className="page pb-[clamp(56px,7vw,96px)] phone:pb-10">
+    <h2 className="section-title desktop:text-[64px]">So far</h2>
     <div className="mt-[clamp(28px,3vw,40px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,170px),1fr))] items-end gap-x-[clamp(12px,1.2vw,18px)] gap-y-12 tablet:grid-cols-1 tablet:gap-[30px] phone:mt-4 phone:gap-4">
       {years.map((y) => (
         <div key={y.year} className="flex min-w-0 flex-col justify-end">
@@ -59,7 +59,13 @@ export const Timeline = () => (
             className={`flex gap-[5px] p-3.5 tablet:h-[92px] phone:h-11 phone:p-1.5 ${y.block} ${y.width}`}
           >
             {[...y.year].map((digit, i) => (
-              <svg key={i} viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true" className="h-full min-w-0 flex-1">
+              <svg
+                key={i}
+                viewBox="0 0 100 200"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="h-full min-w-0 flex-1"
+              >
                 <path d={letters.paths[digit as Digit]} className={y.ink} />
               </svg>
             ))}

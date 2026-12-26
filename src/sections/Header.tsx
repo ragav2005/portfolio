@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import letters from "../data/letters.json";
 
 const links = [
-  ["Internship", "#internship"],
-  ["Projects", "#work"],
+  ["Experience", "#internship"],
+  ["AI / ML", "#work"],
+  ["Web", "#web"],
   ["Résumé", "https://drive.google.com/file/d/1pz--RMi6NUh7QNyf8AjPjEOoQGIWewbD/view"],
   ["Contact", "#contact"],
 ];
@@ -21,7 +22,7 @@ export const Header = () => {
   }, [open]);
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-[clamp(20px,5vw,72px)] py-3 phone:relative phone:z-10 phone:flex-nowrap phone:px-4 phone:py-1.5">
+    <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-[clamp(20px,5vw,72px)] py-3 phone:relative phone:z-50 phone:flex-nowrap phone:bg-white phone:px-4 phone:py-1.5">
       <a
         href="#top"
         aria-label="Ragav Vignes, back to top"
@@ -51,21 +52,33 @@ export const Header = () => {
       <nav
         id="main-nav"
         aria-label="Main"
-        className={`flex flex-wrap gap-x-[clamp(16px,2vw,28px)] font-medium phone:absolute phone:inset-x-0 phone:top-full phone:flex-col phone:border-b-4 phone:border-black phone:bg-white phone:px-4 phone:text-[20px] ${
+        className={`flex flex-wrap gap-x-[clamp(16px,2vw,28px)] font-medium phone:absolute phone:inset-x-0 phone:top-full phone:z-50 phone:flex-col phone:border-b-4 phone:border-black phone:bg-white phone:px-4 phone:text-[20px] ${
           open ? "" : "phone:hidden"
         }`}
       >
-        {links.map(([label, href]) => (
-          <a
-            key={href}
-            href={href}
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center text-black hover:text-black phone:min-h-13 phone:border-t-2 phone:border-line phone:font-semibold phone:no-underline"
-          >
-            {label}
-          </a>
-        ))}
+        {links.map(([label, href]) => {
+          const external = href.startsWith("http");
+          return (
+            <a
+              key={href}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center text-black hover:text-black phone:min-h-13 phone:border-t-2 phone:border-line phone:font-semibold phone:no-underline"
+            >
+              {label}
+            </a>
+          );
+        })}
       </nav>
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 top-[56px] z-40 hidden bg-black/45 phone:block"
+        />
+      )}
     </header>
   );
 };

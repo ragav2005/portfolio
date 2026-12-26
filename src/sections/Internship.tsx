@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { SectionEyebrow, TagList } from "../components/Meta";
 
 const sample = {
   problem: "Upload failed",
@@ -8,6 +9,8 @@ const sample = {
   reply:
     "Your file is over the 5 MB limit. Please compress it or split it into parts, then upload it again from step 3.",
 };
+
+const stack = ["Vue.js", "FastAPI", "PostgreSQL", "Computer Vision", "RAG", "GitLab"];
 
 const notes = [
   [
@@ -26,8 +29,10 @@ const notes = [
 
 const Field = ({ label, value }: { label: string; value: string }) => (
   <div>
-    <div className="text-[16px] font-semibold">{label}</div>
-    <div className="min-h-[46px] border-2 border-black bg-white px-3 py-[7px] text-[19px] leading-[1.4]">{value}</div>
+    <div className="text-[16px] font-semibold phone:text-[13px]">{label}</div>
+    <div className="min-h-[46px] border-2 border-black bg-white px-3 py-[7px] text-[19px] leading-[1.4] phone:min-h-[38px] phone:px-2.5 phone:py-1 phone:text-[15px]">
+      {value}
+    </div>
   </div>
 );
 
@@ -48,12 +53,28 @@ export const Internship = () => {
   return (
     <section id="internship" className="bg-pink">
       <div className="page section-space desktop:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-x-[72px] gap-y-6">
-          <h2 className="section-title flex-[1_1_340px] desktop:text-[72px]">Four months at the National Informatics Centre</h2>
-          <p className="max-w-[540px] flex-[1_1_340px] text-[22px] leading-[1.4] phone:text-[16px]">
-            I was a software engineer intern in Chennai on eProcurement, the platform government departments use to put
-            out tenders. We built the AI support system behind it, frontend included.
-          </p>
+        <SectionEyebrow
+          index="01"
+          label="Experience · Internship"
+          meta="2025 · 4 months · Chennai"
+        />
+
+        <div className="flex flex-wrap items-end justify-between gap-x-[72px] gap-y-5">
+          <div className="flex-[1_1_360px]">
+            <h2 className="section-title desktop:text-[72px]">
+              Four months at the National Informatics Centre
+            </h2>
+            <p className="mt-3 text-[18px] font-bold phone:text-[15px]">
+              Software Engineer Intern — eProcurement Team
+            </p>
+          </div>
+          <div className="max-w-[540px] flex-[1_1_340px]">
+            <p className="text-[20px] leading-[1.45] phone:text-[16px]">
+              I was a software engineer intern in Chennai on eProcurement, the platform government departments use to put
+              out tenders. We built the AI support system behind it, frontend included.
+            </p>
+            <TagList items={stack} className="mt-4 phone:hidden" />
+          </div>
         </div>
 
         <div className="mt-[clamp(40px,5vw,72px)] desktop:mt-9 flex flex-wrap items-stretch gap-x-12 gap-y-8 phone:hidden">
@@ -94,7 +115,7 @@ export const Internship = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 phone:hidden">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 phone:hidden">
           <button type="button" onClick={() => setRead((v) => !v)} className="btn">
             {read ? "Clear the form" : "Read the screenshot"}
           </button>
